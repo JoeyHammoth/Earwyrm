@@ -12,7 +12,7 @@ The `.bin` contains its codec ID, parameters, and decoded frame count, so it doe
 `.report.json` sidecar to identify its decoder.
 
 `--json` prints the report as JSON. Inputs ending `.bin` are decoded as containers, `.vgm` inputs
-are read as VGM, and other inputs are parsed as `.wyrm`.
+are read as VGM, `.vgz` inputs are bounded gzip-compressed VGM, and other inputs are parsed as `.wyrm`.
 
 | Exit code | Meaning |
 | --- | --- |

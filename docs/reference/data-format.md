@@ -20,4 +20,6 @@ payloads or traces beyond the configured bounds. The `.bin` can be decoded witho
 - **lz:** `u8 base`, then tokens: `0..127` means n+1 literal bytes; `128..255` copies n-125 bytes from
   `u16` offset back.
 - **VGM:** version 1.50 subset. Writes `0x50`, `0x62`, `0x66`; reads also `0x4F`, `0x61`, `0x63`,
-  `0x7n`.
+  `0x7n`. `.vgz` imports use bounded gzip expansion (16 MiB maximum); GD3 metadata after `0x66` is
+  ignored. `readVgmDocument()` exposes the loop start as a frame index, and `writeVgm()` can
+  preserve it with `{ loopFrame }`.
