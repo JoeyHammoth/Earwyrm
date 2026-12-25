@@ -1,0 +1,11 @@
+# synthetic-10 - deterministic synthetic benchmark fixture; seed 1170; CC0-1.0; tuning
+speed 7
+pattern A a C#4 F4 D#4 . A#4 D#4 C#4 - A#4 D#4 C#4 . G#4 C#4 A#4 -
+pattern A b C#3 - . - A#3 - . - G#3 - . - F3 - . -
+pattern A c C#4 . . . A#4 . C#5 . G#4 . B4 . F4 . . .
+pattern A drums k h . h s h h h k h . h s h . h
+pattern B a D#4 G#4 F4 . C#4 F4 D#4 - C#4 F4 D#4 . A#4 D#4 C#4 -
+pattern B b D#3 - . - C#3 - . - A#3 - . - G#3 - . -
+pattern B c D#4 . F#4 . C#4 . E4 . A#4 . . . G#4 . . .
+pattern B drums k h . h s h . h k h . h s h . h
+order A A B A B

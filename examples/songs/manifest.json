@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "note": "Synthetic fixtures are deterministic compression inputs, not representative real-world songs.",
+  "entries": [
+    {
+      "id": "clockwork",
+      "file": "examples/songs/clockwork.wyrm",
+      "author": "Earwyrm project",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "source": "Original Earwyrm example; see the file header."
+    },
+    {
+      "id": "first_light",
+      "file": "examples/songs/first_light.wyrm",
+      "author": "Earwyrm project",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "source": "Original Earwyrm example; see the file header."
+    },
+    {
+      "id": "lantern",
+      "file": "examples/songs/lantern.wyrm",
+      "author": "Earwyrm project",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "source": "Original Earwyrm example; see the file header."
+    },
+    {
+      "id": "synthetic-01",
+      "file": "examples/songs/synthetic-01.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1017)"
+    },
+    {
+      "id": "synthetic-02",
+      "file": "examples/songs/synthetic-02.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1034)"
+    },
+    {
+      "id": "synthetic-03",
+      "file": "examples/songs/synthetic-03.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1051)"
+    },
+    {
+      "id": "synthetic-04",
+      "file": "examples/songs/synthetic-04.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1068)"
+    },
+    {
+      "id": "synthetic-05",
+      "file": "examples/songs/synthetic-05.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1085)"
+    },
+    {
+      "id": "synthetic-06",
+      "file": "examples/songs/synthetic-06.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1102)"
+    },
+    {
+      "id": "synthetic-07",
+      "file": "examples/songs/synthetic-07.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1119)"
+    },
+    {
+      "id": "synthetic-08",
+      "file": "examples/songs/synthetic-08.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1136)"
+    },
+    {
+      "id": "synthetic-09",
+      "file": "examples/songs/synthetic-09.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1153)"
+    },
+    {
+      "id": "synthetic-10",
+      "file": "examples/songs/synthetic-10.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1170)"
+    },
+    {
+      "id": "synthetic-11",
+      "file": "examples/songs/synthetic-11.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1187)"
+    },
+    {
+      "id": "synthetic-12",
+      "file": "examples/songs/synthetic-12.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1204)"
+    },
+    {
+      "id": "synthetic-13",
+      "file": "examples/songs/synthetic-13.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1221)"
+    },
+    {
+      "id": "synthetic-14",
+      "file": "examples/songs/synthetic-14.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1238)"
+    },
+    {
+      "id": "synthetic-15",
+      "file": "examples/songs/synthetic-15.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1255)"
+    },
+    {
+      "id": "synthetic-16",
+      "file": "examples/songs/synthetic-16.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1272)"
+    },
+    {
+      "id": "synthetic-17",
+      "file": "examples/songs/synthetic-17.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1289)"
+    },
+    {
+      "id": "synthetic-18",
+      "file": "examples/songs/synthetic-18.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "tuning",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 1306)"
+    },
+    {
+      "id": "synthetic-19",
+      "file": "examples/songs/synthetic-19.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100589)"
+    },
+    {
+      "id": "synthetic-20",
+      "file": "examples/songs/synthetic-20.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100620)"
+    },
+    {
+      "id": "synthetic-21",
+      "file": "examples/songs/synthetic-21.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100651)"
+    },
+    {
+      "id": "synthetic-22",
+      "file": "examples/songs/synthetic-22.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100682)"
+    },
+    {
+      "id": "synthetic-23",
+      "file": "examples/songs/synthetic-23.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100713)"
+    },
+    {
+      "id": "synthetic-24",
+      "file": "examples/songs/synthetic-24.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100744)"
+    },
+    {
+      "id": "synthetic-25",
+      "file": "examples/songs/synthetic-25.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100775)"
+    },
+    {
+      "id": "synthetic-26",
+      "file": "examples/songs/synthetic-26.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100806)"
+    },
+    {
+      "id": "synthetic-27",
+      "file": "examples/songs/synthetic-27.wyrm",
+      "author": "Earwyrm synthetic corpus generator",
+      "license": "CC0-1.0",
+      "split": "held-out",
+      "synthetic": true,
+      "source": "scripts/generate-benchmark-corpus.mjs (seed 100837)"
+    }
+  ]
+}

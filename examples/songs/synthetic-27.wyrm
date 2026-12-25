@@ -1,0 +1,11 @@
+# synthetic-27 - deterministic synthetic benchmark fixture; seed 100837; CC0-1.0; held-out
+speed 6
+pattern A a C4 F4 D4 G4 G4 C4 A4 - D4 G4 F4 . G4 C4 A4 -
+pattern A b C3 - . - G3 - . - C3 - . - F3 - . -
+pattern A c C4 . . . G4 . A#4 . C4 . D#4 . F4 . . .
+pattern A drums k h . h s h . h k h . h s h h h
+pattern B a D4 G4 F4 . A4 D4 C4 - F4 A4 G4 . A4 D4 C4 -
+pattern B b D3 - . - A3 - . - D3 - . - G3 - . -
+pattern B c D4 . . . A4 . C5 . D4 . . . G4 . . .
+pattern B drums k h . h s h . h k h . h s h . h
+order A A B A B
