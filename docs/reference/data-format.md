@@ -23,3 +23,17 @@ payloads or traces beyond the configured bounds. The `.bin` can be decoded witho
   `0x7n`. `.vgz` imports use bounded gzip expansion (16 MiB maximum); GD3 metadata after `0x66` is
   ignored. `readVgmDocument()` exposes the loop start as a frame index, and `writeVgm()` can
   preserve it with `{ loopFrame }`.
+
+## Z80 decoder test interface
+
+The assembly sources under `packages/core/src/z80/` are validation fixtures, not part of the
+published runtime API. Entry points take the input address in `HL` and byte length in `BC`; `A=0`
+means success and `A=1` means malformed or over-limit input. `decode_delta` and `decode_raw` emit
+12 bytes per frame to I/O port 0 in trace field order, with 10-bit tone fields little-endian.
+`decode_lz` writes the expanded base payload at `0x8000`, stores its base ID and length in its
+workspace, and does not itself interpret the base codec. `decode_lz_delta` composes that routine
+with `decode_delta` for LZ streams whose base is delta.
+
+These test decoders cap input at 16 KiB, LZ expansion at 16 KiB, and raw/delta traces at 1,024
+frames. The LZ test checks the expanded payload for each base codec; raw and delta base payloads
+are also decoded in Z80, while the existing JavaScript blocks decoder verifies the blocks base.
