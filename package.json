@@ -35,7 +35,7 @@
     "serve": "npm run build:site && python3 -m http.server -d dist 8000"
   },
   "devDependencies": {
-    "marked": "^17.0.6",
+    "marked": "^18.4.2",
     "mermaid": "^13.0.0",
     "three": "^0.185.1",
     "zat": "^0.2.0"
