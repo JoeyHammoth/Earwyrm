@@ -6,6 +6,7 @@
 | Negative | Verifier finds a changed register; bad input throws | Working |
 | Format | VGM write then read | Working |
 | Hardware | Simulate every example song | Working (needs Icarus) |
+| Z80 | Delta traces in emulator; bounded LZ expansion and base-codec checks | Working |
 | Fuzz | Random bytes into every decoder and reader | Phase 1 |
 | Cross-check | Trace and audio against an independent emulator | Phase 1 |
 | Browser | Playground flows in two engines; accessibility scan | Phase 4 |
