@@ -46,6 +46,39 @@ test('VGM round trip preserves every frame', () => {
   }
 });
 
+test('self-describing container decodes the codec and trace without a report', () => {
+  const [, trace] = songs[0];
+  const options = { split: 'channel', size: 16 };
+  const candidate = { codec: 'blocks', options, bytes: core.blocks.encode(trace, options) };
+  const container = core.encodeContainer(candidate, trace.length);
+  const decoded = core.decodeContainer(container);
+
+  assert.equal(decoded.codec, candidate.codec);
+  assert.deepEqual(decoded.options, options);
+  assert.equal(core.firstDifference(trace, decoded.trace), null);
+});
+
+test('container rejects malformed, truncated, and unsupported headers', () => {
+  const [, trace] = songs[0];
+  const candidate = { codec: 'raw', options: {}, bytes: core.raw.encode(trace) };
+  const container = core.encodeContainer(candidate, trace.length);
+  const corrupt = (mutate) => {
+    const bytes = container.slice();
+    mutate(bytes, new DataView(bytes.buffer));
+    return bytes;
+  };
+
+  assert.throws(() => core.decodeContainer(container.slice(0, 15)), /truncated/);
+  assert.throws(() => core.decodeContainer(corrupt((bytes) => { bytes[0] = 0; })), /magic/);
+  assert.throws(() => core.decodeContainer(corrupt((_, view) => view.setUint16(4, 2, true))), /version/);
+  assert.throws(() => core.decodeContainer(corrupt((bytes) => { bytes[6] = 255; })), /codec id/);
+  assert.throws(() => core.decodeContainer(corrupt((bytes) => { bytes[16] = 255; })), /parameters/);
+  assert.throws(() => core.decodeContainer(container.slice(0, -1)), /length/);
+  assert.throws(() => core.decodeContainer(corrupt((_, view) => view.setUint32(8, (1 << 21) + 1, true))), /payload too large/);
+  assert.throws(() => core.decodeContainer(corrupt((_, view) => view.setUint32(12, core.MAX_FRAMES + 1, true))), /frame count/);
+  assert.throws(() => core.decodeContainer(corrupt((_, view) => view.setUint32(12, trace.length + 1, true))), /frame count/);
+});
+
 test('truncated input is rejected, not mis-decoded', () => {
   const [, trace] = songs[0];
   assert.throws(() => core.delta.decode(core.delta.encode(trace).slice(0, 4))); // cut inside an event

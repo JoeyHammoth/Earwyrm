@@ -15,6 +15,8 @@ const { winner, best, tried, rejected } = compile(trace);
 | `parseSong(text)` | Trace; throws with a line number |
 | `readVgm(bytes)`, `writeVgm(trace)` | Trace; `Uint8Array` |
 | `compile(trace)` | Winner and best per codec |
+| `encodeContainer(candidate, frameCount)` | Self-describing `.bin` bytes |
+| `decodeContainer(bytes)` | `{ codec, options, trace }`; validates the header and frame count |
 | `firstDifference(a, b)` | `null` or `{frame, field, expected, actual}` |
 | `emitVerilog(trace, name)`, `emitTestbench(trace, name)` | Verilog source |
 | `render(trace, rate)`, `toWav(samples, rate)` | Preview audio |
