@@ -37,7 +37,7 @@
   "devDependencies": {
     "marked": "^17.0.6",
     "mermaid": "^13.0.0",
-    "three": "^0.185.1",
+    "three": "^0.187.0",
     "zat": "^0.2.0"
   }
 }
