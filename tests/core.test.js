@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { gzipSync } from 'node:zlib';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as core from '../packages/core/src/index.js';
@@ -44,6 +45,34 @@ test('VGM round trip preserves every frame', () => {
     back[0][8] = trace[0][8]; // writing the initial noise mode always resets the LFSR
     assert.equal(core.firstDifference(trace, back), null, name);
   }
+});
+
+test('VGZ decompression is bounded and ignores GD3 metadata', async () => {
+  const [, trace] = songs[0];
+  const vgm = core.writeVgm(trace);
+  const metadata = Uint8Array.of(0x47, 0x64, 0x33, 0x20, 0, 1, 0, 0, 0, 0, 0, 0);
+  const withMetadata = new Uint8Array(vgm.length + metadata.length);
+  withMetadata.set(vgm);
+  withMetadata.set(metadata, vgm.length);
+  const view = new DataView(withMetadata.buffer);
+  view.setUint32(4, withMetadata.length - 4, true);
+  view.setUint32(0x14, vgm.length - 0x14, true);
+
+  const decoded = await core.readVgz(gzipSync(withMetadata));
+  decoded.trace[0][8] = trace[0][8];
+  assert.equal(core.firstDifference(trace, decoded.trace), null);
+  assert.equal(decoded.loopFrame, null);
+  await assert.rejects(core.readVgz(gzipSync(new Uint8Array(core.MAX_VGM_SIZE + 1))), /decompressed VGM exceeds/);
+});
+
+test('VGM loop frame survives read and write', () => {
+  const [, trace] = songs[0];
+  const loopFrame = 30;
+  const document = core.readVgmDocument(core.writeVgm(trace, { loopFrame }));
+  document.trace[0][8] = trace[0][8];
+  assert.equal(core.firstDifference(trace, document.trace), null);
+  assert.equal(document.loopFrame, loopFrame);
+  assert.throws(() => core.writeVgm(trace, { loopFrame: trace.length }), /loop frame/);
 });
 
 test('self-describing container decodes the codec and trace without a report', () => {

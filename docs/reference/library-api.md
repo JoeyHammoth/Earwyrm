@@ -13,7 +13,10 @@ const { winner, best, tried, rejected } = compile(trace);
 | Function | Returns |
 | --- | --- |
 | `parseSong(text)` | Trace; throws with a line number |
-| `readVgm(bytes)`, `writeVgm(trace)` | Trace; `Uint8Array` |
+| `readVgm(bytes)` | Trace |
+| `readVgmDocument(bytes)` | `{ trace, loopFrame }` |
+| `readVgz(bytes)` | Promise of `{ trace, loopFrame }`; gzip expansion is limited to 16 MiB |
+| `writeVgm(trace, { loopFrame })` | `Uint8Array`; preserves an optional loop frame |
 | `compile(trace)` | Winner and best per codec |
 | `encodeContainer(candidate, frameCount)` | Self-describing `.bin` bytes |
 | `decodeContainer(bytes)` | `{ codec, options, trace }`; validates the header and frame count |
