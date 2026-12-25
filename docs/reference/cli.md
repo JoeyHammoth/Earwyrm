@@ -5,10 +5,14 @@
 | Command | Does |
 | --- | --- |
 | `stats <song>` | Compares encodings |
-| `compile <song> -o <dir>` | Writes `.vgm`, `.bin`, `.wav`, `.v`, `_tb.v`, `.report.json` |
-| `verify <song> --against <other>` | Compares two register traces |
+| `compile <song> -o <dir>` | Writes `.vgm`, self-describing `.bin`, `.wav`, `.v`, `_tb.v`, `.report.json` |
+| `verify <song> --against <other>` | Compares two register traces; either input may be `.bin` |
 
-`--json` prints the report as JSON. Input ending `.vgm` is read as VGM, otherwise as `.wyrm`.
+The `.bin` contains its codec ID, parameters, and decoded frame count, so it does not require the
+`.report.json` sidecar to identify its decoder.
+
+`--json` prints the report as JSON. Inputs ending `.bin` are decoded as containers, `.vgm` inputs
+are read as VGM, and other inputs are parsed as `.wyrm`.
 
 | Exit code | Meaning |
 | --- | --- |

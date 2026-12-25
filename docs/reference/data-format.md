@@ -1,9 +1,17 @@
 # Data formats
 
-**Status: working, unstable.** Packed `.bin` files have no magic number or version yet; the codec
-name is in `report.json`. A versioned container is a Phase 1 task.
+**Status: working, unstable.** All integers are little-endian. `.bin` begins with a 16-byte
+versioned header, followed by UTF-8 JSON codec parameters and the codec payload. The header is:
 
-All integers are little-endian.
+- `EWRM` magic (4 bytes)
+- version (`u16`, currently 1)
+- codec ID (`u8`: 1 raw, 2 delta, 3 blocks, 4 lz)
+- parameter JSON length (`u8`)
+- payload length (`u32`)
+- decoded frame count (`u32`)
+
+The decoder rejects unknown versions/codecs, malformed parameters, inconsistent lengths, and
+payloads or traces beyond the configured bounds. The `.bin` can be decoded without `report.json`.
 
 - **delta:** `u16 frames`, then events `u8 idleFrames, u16 mask, values`. Mask bits 0 to 7 select
   fields; bit 8 is `noiseReset`. Tone values are `u16`, others `u8`.
