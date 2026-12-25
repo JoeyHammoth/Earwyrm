@@ -6,44 +6,52 @@ Inputs come from [the licensed manifest](../../examples/songs/manifest.json): 20
 10 held-out entries. 27 entries are deterministic synthetic fixtures,
 not representative real-world songs; regenerate them with `npm run generate:corpus`.
 
-| Song | Frames | VGM | delta | blocks | lz | gzip VGM | brotli VGM | gzip delta |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| clockwork | 768 | 3209 | 3049 | 431 | 223 | 242 | 206 | 174 |
-| first_light | 896 | 2747 | 2132 | 916 | 236 | 267 | 237 | 190 |
-| lantern | 640 | 1249 | 461 | 435 | 189 | 249 | 215 | 155 |
-| synthetic-01 | 480 | 2017 | 1711 | 438 | 248 | 270 | 240 | 197 |
-| synthetic-02 | 560 | 2077 | 1668 | 856 | 236 | 268 | 230 | 188 |
-| synthetic-03 | 320 | 1757 | 1448 | 381 | 237 | 279 | 237 | 204 |
-| synthetic-04 | 560 | 1997 | 1628 | 844 | 245 | 271 | 245 | 194 |
-| synthetic-05 | 640 | 2157 | 1668 | 382 | 244 | 277 | 253 | 194 |
-| synthetic-06 | 400 | 1925 | 1694 | 783 | 238 | 264 | 227 | 193 |
-| synthetic-07 | 640 | 2193 | 1719 | 429 | 255 | 284 | 258 | 212 |
-| synthetic-08 | 240 | 1501 | 1240 | 355 | 235 | 251 | 214 | 185 |
-| synthetic-09 | 480 | 1985 | 1684 | 423 | 238 | 267 | 238 | 185 |
-| synthetic-10 | 560 | 2137 | 1731 | 912 | 252 | 288 | 244 | 207 |
-| synthetic-11 | 320 | 1781 | 1476 | 417 | 252 | 278 | 241 | 200 |
-| synthetic-12 | 560 | 2021 | 1695 | 875 | 247 | 268 | 239 | 192 |
-| synthetic-13 | 640 | 2257 | 1795 | 426 | 262 | 280 | 246 | 201 |
-| synthetic-14 | 400 | 2021 | 1786 | 848 | 281 | 282 | 253 | 214 |
-| synthetic-15 | 640 | 2181 | 1724 | 435 | 260 | 281 | 249 | 206 |
-| synthetic-16 | 240 | 1549 | 1276 | 444 | 241 | 262 | 238 | 190 |
-| synthetic-17 | 480 | 1981 | 1660 | 378 | 234 | 267 | 235 | 188 |
-| synthetic-18 | 240 | 1573 | 1284 | 432 | 228 | 256 | 220 | 183 |
-| synthetic-19 | 640 | 2209 | 1727 | 432 | 259 | 280 | 255 | 207 |
-| synthetic-20 | 240 | 1537 | 1264 | 434 | 251 | 264 | 234 | 194 |
-| synthetic-21 | 320 | 1741 | 1464 | 420 | 245 | 271 | 235 | 198 |
-| synthetic-22 | 400 | 1989 | 1726 | 801 | 257 | 275 | 240 | 202 |
-| synthetic-23 | 480 | 2017 | 1733 | 420 | 245 | 258 | 232 | 190 |
-| synthetic-24 | 560 | 2005 | 1687 | 911 | 254 | 264 | 241 | 196 |
-| synthetic-25 | 640 | 2189 | 1684 | 373 | 254 | 288 | 237 | 199 |
-| synthetic-26 | 400 | 1917 | 1668 | 754 | 245 | 272 | 240 | 199 |
-| synthetic-27 | 480 | 2029 | 1717 | 429 | 255 | 279 | 256 | 200 |
+## Toolchain
+
+- `zstd`: *** Zstandard CLI (64-bit) v1.6.0, by Yann Collet ***; command: `zstd -q -c -19 <VGM bytes on stdin>`.
+- `vgm2vgr3`: source commit [504447c8e083810f0558bbbcb441ba5bca4eda4b](https://github.com/8bitworkshop/vgm2vgr3/tree/504447c8e083810f0558bbbcb441ba5bca4eda4b) ([MIT license](https://github.com/8bitworkshop/vgm2vgr3/blob/504447c8e083810f0558bbbcb441ba5bca4eda4b/LICENSE)); command: `vgm2vgr3 --rate 60 <input.vgm> <output.vgr>`.
+  The tool does not expose a version flag; record its source commit in `VGM2VGR3_COMMIT`.
+
+| Song | Frames | VGM | delta | blocks | lz | gzip VGM | brotli VGM | gzip delta | zstd VGM | vgm2vgr3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| clockwork | 768 | 3209 | 3049 | 431 | 223 | 242 | 206 | 174 | 217 | 224 |
+| first_light | 896 | 2747 | 2132 | 916 | 236 | 267 | 237 | 190 | 239 | 243 |
+| lantern | 640 | 1249 | 461 | 435 | 189 | 249 | 215 | 155 | 231 | 205 |
+| synthetic-01 | 480 | 2017 | 1711 | 438 | 248 | 270 | 240 | 197 | 245 | 266 |
+| synthetic-02 | 560 | 2077 | 1668 | 856 | 236 | 268 | 230 | 188 | 241 | 244 |
+| synthetic-03 | 320 | 1757 | 1448 | 381 | 237 | 279 | 237 | 204 | 249 | 244 |
+| synthetic-04 | 560 | 1997 | 1628 | 844 | 245 | 271 | 245 | 194 | 243 | 237 |
+| synthetic-05 | 640 | 2157 | 1668 | 382 | 244 | 277 | 253 | 194 | 249 | 263 |
+| synthetic-06 | 400 | 1925 | 1694 | 783 | 238 | 264 | 227 | 193 | 233 | 242 |
+| synthetic-07 | 640 | 2193 | 1719 | 429 | 255 | 284 | 258 | 212 | 257 | 271 |
+| synthetic-08 | 240 | 1501 | 1240 | 355 | 235 | 251 | 214 | 185 | 227 | 220 |
+| synthetic-09 | 480 | 1985 | 1684 | 423 | 238 | 267 | 238 | 185 | 236 | 259 |
+| synthetic-10 | 560 | 2137 | 1731 | 912 | 252 | 288 | 244 | 207 | 258 | 261 |
+| synthetic-11 | 320 | 1781 | 1476 | 417 | 252 | 278 | 241 | 200 | 257 | 247 |
+| synthetic-12 | 560 | 2021 | 1695 | 875 | 247 | 268 | 239 | 192 | 243 | 248 |
+| synthetic-13 | 640 | 2257 | 1795 | 426 | 262 | 280 | 246 | 201 | 250 | 277 |
+| synthetic-14 | 400 | 2021 | 1786 | 848 | 281 | 282 | 253 | 214 | 260 | 267 |
+| synthetic-15 | 640 | 2181 | 1724 | 435 | 260 | 281 | 249 | 206 | 250 | 262 |
+| synthetic-16 | 240 | 1549 | 1276 | 444 | 241 | 262 | 238 | 190 | 238 | 242 |
+| synthetic-17 | 480 | 1981 | 1660 | 378 | 234 | 267 | 235 | 188 | 241 | 256 |
+| synthetic-18 | 240 | 1573 | 1284 | 432 | 228 | 256 | 220 | 183 | 228 | 244 |
+| synthetic-19 | 640 | 2209 | 1727 | 432 | 259 | 280 | 255 | 207 | 253 | 275 |
+| synthetic-20 | 240 | 1537 | 1264 | 434 | 251 | 264 | 234 | 194 | 241 | 234 |
+| synthetic-21 | 320 | 1741 | 1464 | 420 | 245 | 271 | 235 | 198 | 245 | 249 |
+| synthetic-22 | 400 | 1989 | 1726 | 801 | 257 | 275 | 240 | 202 | 245 | 250 |
+| synthetic-23 | 480 | 2017 | 1733 | 420 | 245 | 258 | 232 | 190 | 234 | 261 |
+| synthetic-24 | 560 | 2005 | 1687 | 911 | 254 | 264 | 241 | 196 | 240 | 247 |
+| synthetic-25 | 640 | 2189 | 1684 | 373 | 254 | 288 | 237 | 199 | 254 | 257 |
+| synthetic-26 | 400 | 1917 | 1668 | 754 | 245 | 272 | 240 | 199 | 244 | 245 |
+| synthetic-27 | 480 | 2029 | 1717 | 429 | 255 | 279 | 256 | 200 | 253 | 262 |
 
 ## Reading this table
 
 The table compares data bytes only; decoder size and RAM are not included. The corpus is mostly
 synthetic, and these figures should not be generalized to real-world music.
-- gzip of the plain delta stream (last column) is smaller than `lz` across this fixture set.
-- vgm2vgr3 and other chiptune packers have not been measured.
+
+- The `gzip delta` column is smaller than `lz` across this fixture set.
+- `zstd` measures compressed VGM data; `vgm2vgr3` measures its self-verifying VGR3 output file.
+- `N/A` means the external tool was not installed; the toolchain section reports this explicitly.
 
 Phase 1 of the roadmap exists to measure the complete data-plus-decoder cost.

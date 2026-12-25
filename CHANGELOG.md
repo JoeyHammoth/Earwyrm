@@ -4,6 +4,7 @@ Format: Keep a Changelog. Versioning: Semantic Versioning (0.x may break).
 
 ## [Unreleased]
 ### Added
+- `zstd` and `vgm2vgr3` benchmark columns with toolchain versions and commands.
 - Reproducible 30-entry song manifest with CC0 tuning and held-out fixtures.
 - Bounded `.vgz` import, GD3 skipping, and VGM loop-point preservation.
 - Versioned, self-describing `.bin` containers and a standalone decoder API.
