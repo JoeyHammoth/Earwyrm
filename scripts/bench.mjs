@@ -1,25 +1,100 @@
 // Compare encodings on every example song. Writes docs/project/benchmarks.md
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { gzipSync, brotliCompressSync } from 'node:zlib';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import * as core from '../packages/core/src/index.js';
 
-const manifest = JSON.parse(readFileSync('examples/songs/manifest.json', 'utf8'));
-const rows = [];
-for (const entry of manifest.entries) {
-  const trace = core.parseSong(readFileSync(entry.file, 'utf8'));
-  const { best } = core.compile(trace);
-  const vgm = core.writeVgm(trace);
-  rows.push([entry.id, trace.length, vgm.length, best.delta.bytes.length, best.blocks.bytes.length,
-    best.lz.bytes.length, gzipSync(vgm, { level: 9 }).length, brotliCompressSync(vgm).length,
-    gzipSync(core.delta.encode(trace), { level: 9 }).length]);
+function errorDetail(error) {
+  const output = [error.stderr, error.stdout]
+    .map((value) => Buffer.isBuffer(value) ? value.toString() : value)
+    .filter(Boolean)
+    .join('\n')
+    .trim();
+  return output || error.message;
 }
-const head = ['Song', 'Frames', 'VGM', 'delta', 'blocks', 'lz', 'gzip VGM', 'brotli VGM', 'gzip delta'];
+
+function commandVersion(command, args) {
+  try {
+    return execFileSync(command, args, { encoding: 'utf8' }).trim().split('\n')[0];
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw new Error(`failed to get ${command} version: ${errorDetail(error)}`, { cause: error });
+  }
+}
+
+function commandAvailable(command) {
+  try {
+    execFileSync(command, [], { stdio: 'ignore', timeout: 2_000 });
+    return true;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    if (Number.isInteger(error.status)) return true;
+    throw new Error(`failed to check ${command}: ${error.message}`, { cause: error });
+  }
+}
+
+const manifest = JSON.parse(readFileSync('examples/songs/manifest.json', 'utf8'));
+const zstdBin = process.env.ZSTD_BIN ?? 'zstd';
+const vgm2vgr3Bin = process.env.VGM2VGR3_BIN ?? 'vgm2vgr3';
+const zstdVersion = commandVersion(zstdBin, ['--version']);
+const vgm2vgr3Available = commandAvailable(vgm2vgr3Bin);
+const vgm2vgr3Commit = process.env.VGM2VGR3_COMMIT;
+if (vgm2vgr3Commit && !/^[0-9a-f]{7,40}$/i.test(vgm2vgr3Commit)) {
+  throw new Error('VGM2VGR3_COMMIT must be a 7-40 character hexadecimal commit');
+}
+const vgm2vgr3Version = vgm2vgr3Available
+  ? vgm2vgr3Commit
+    ? `source commit [${vgm2vgr3Commit}](https://github.com/8bitworkshop/vgm2vgr3/tree/${vgm2vgr3Commit}) ([MIT license](https://github.com/8bitworkshop/vgm2vgr3/blob/${vgm2vgr3Commit}/LICENSE))`
+    : 'unknown (CLI has no version option; set VGM2VGR3_COMMIT)'
+  : 'not installed';
+const rows = [];
+const temp = vgm2vgr3Available ? mkdtempSync(join(tmpdir(), 'earwyrm-bench-')) : null;
+try {
+  for (const entry of manifest.entries) {
+    const trace = core.parseSong(readFileSync(entry.file, 'utf8'));
+    const { best } = core.compile(trace);
+    const vgm = core.writeVgm(trace);
+    let zstdBytes = 'N/A';
+    if (zstdVersion) {
+      try {
+        zstdBytes = execFileSync(zstdBin, ['-q', '-c', '-19'], { input: vgm }).length;
+      } catch (error) {
+        throw new Error(`zstd failed for ${entry.id}: ${errorDetail(error)}`, { cause: error });
+      }
+    }
+    let vgm2vgr3Bytes = 'N/A';
+    if (temp) {
+      const input = join(temp, `${entry.id}.vgm`);
+      const output = join(temp, `${entry.id}.vgr`);
+      writeFileSync(input, vgm);
+      try {
+        execFileSync(vgm2vgr3Bin, ['--rate', '60', input, output], { encoding: 'utf8', timeout: 30_000 });
+      } catch (error) {
+        throw new Error(`vgm2vgr3 failed for ${entry.id}: ${errorDetail(error)}`, { cause: error });
+      }
+      vgm2vgr3Bytes = statSync(output).size;
+    }
+    rows.push([entry.id, trace.length, vgm.length, best.delta.bytes.length, best.blocks.bytes.length,
+      best.lz.bytes.length, gzipSync(vgm, { level: 9 }).length, brotliCompressSync(vgm).length,
+      gzipSync(core.delta.encode(trace), { level: 9 }).length, zstdBytes, vgm2vgr3Bytes]);
+  }
+} finally {
+  if (temp) rmSync(temp, { recursive: true, force: true });
+}
+const head = ['Song', 'Frames', 'VGM', 'delta', 'blocks', 'lz', 'gzip VGM', 'brotli VGM', 'gzip delta', 'zstd VGM', 'vgm2vgr3'];
 const table = [head, head.map(() => '---'), ...rows].map((r) => `| ${r.join(' | ')} |`).join('\n');
 const splits = manifest.entries.reduce((counts, entry) => {
   counts[entry.split] = (counts[entry.split] ?? 0) + 1;
   return counts;
 }, {});
 const syntheticCount = manifest.entries.filter((entry) => entry.synthetic).length;
+const toolchain = [
+  `- \`zstd\`: ${zstdVersion ?? 'not installed'}; command: \`zstd -q -c -19 <VGM bytes on stdin>\`.`,
+  `- \`vgm2vgr3\`: ${vgm2vgr3Version}; command: \`vgm2vgr3 --rate 60 <input.vgm> <output.vgr>\`.`,
+  '  The tool does not expose a version flag; record its source commit in `VGM2VGR3_COMMIT`.',
+].join('\n');
 mkdirSync('docs/project', { recursive: true });
 writeFileSync('docs/project/benchmarks.md', `# Benchmarks
 
@@ -29,15 +104,21 @@ Inputs come from [the licensed manifest](../../examples/songs/manifest.json): ${
 ${splits['held-out']} held-out entries. ${syntheticCount} entries are deterministic synthetic fixtures,
 not representative real-world songs; regenerate them with \`npm run generate:corpus\`.
 
+## Toolchain
+
+${toolchain}
+
 ${table}
 
 ## Reading this table
 
 The table compares data bytes only; decoder size and RAM are not included. The corpus is mostly
 synthetic, and these figures should not be generalized to real-world music.
-- gzip of the plain delta stream (last column) is smaller than \`lz\` across this fixture set.
-- vgm2vgr3 and other chiptune packers have not been measured.
+
+- The \`gzip delta\` column is smaller than \`lz\` across this fixture set.
+- \`zstd\` measures compressed VGM data; \`vgm2vgr3\` measures its self-verifying VGR3 output file.
+- \`N/A\` means the external tool was not installed; the toolchain section reports this explicitly.
 
 Phase 1 of the roadmap exists to measure the complete data-plus-decoder cost.
 `);
-console.log(table);
+console.log(`Toolchain:\n${toolchain}\n\n${table}`);
