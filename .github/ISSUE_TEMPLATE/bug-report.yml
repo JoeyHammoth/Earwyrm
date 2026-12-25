@@ -1,0 +1,32 @@
+name: Bug report
+description: Report a reproducible problem in Earwyrm.
+title: "bug: "
+labels:
+  - bug
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include a minimal input or command when possible. Do not attach copyrighted songs.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Earwyrm version and runtime
+      placeholder: "0.1.0, Node.js 22"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      render: text
