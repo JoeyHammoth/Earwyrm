@@ -1,0 +1,6 @@
+.env
+.DS_Store
+.agents
+node_modules/
+dist/
+build/

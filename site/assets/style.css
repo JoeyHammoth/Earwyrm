@@ -1,0 +1,48 @@
+/* Design tokens. Documented in docs/design/ui-ux.md */
+:root{--bg:#0b0d14;--surface:#141826;--line:#2a3048;--text:#e8ebf5;--muted:#a3abc6;
+--a:#7cf2c2;--b:#ff8fab;--c:#8fb8ff;--n:#ffd166;--accent:var(--a);--on-accent:#06231a;
+--radius:12px;--space:clamp(1rem,3vw,2rem);
+--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:light){:root{--bg:#f7f8fc;--surface:#fff;--line:#d8dcea;--text:#171a26;--muted:#4f576f;
+--a:#08745a;--b:#b4234f;--c:#2457b8;--n:#8a5a00;--on-accent:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.65 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem 1rem;z-index:9}
+header.bar{display:flex;flex-wrap:wrap;gap:1.25rem;align-items:center;padding:.9rem var(--space);border-bottom:1px solid var(--line)}
+header.bar strong{font-family:var(--mono);letter-spacing:.12em;margin-right:auto}
+header.bar a{color:var(--muted);text-decoration:none}header.bar a:hover{color:var(--text)}
+main{max-width:1080px;margin:0 auto;padding:var(--space)}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.02em;margin:.2em 0}
+h2{margin-top:2.5em;letter-spacing:-.01em}
+.lead{font-size:1.2rem;color:var(--muted);max-width:60ch}
+.hero{position:relative;min-height:460px;display:flex;align-items:center}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero>div{position:relative}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:var(--radius);
+padding:.6rem 1.1rem;font:600 .95rem var(--sans);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.grid{display:grid;gap:var(--space);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;min-width:0}
+pre,code,textarea{font-family:var(--mono);font-size:.9rem}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;overflow:auto}
+textarea{width:100%;min-height:320px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;white-space:pre}
+table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:.4rem .75rem;text-align:left}
+.meter{display:grid;grid-template-columns:7rem 1fr 5rem;gap:.6rem;align-items:center;font-family:var(--mono);font-size:.85rem}
+.meter i{display:block;height:.8rem;border-radius:4px;background:var(--c);transform-origin:left;animation:grow .5s ease both}
+.meter.win i{background:var(--a)}
+@keyframes grow{from{transform:scaleX(0)}}
+#roll{width:100%;height:220px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.status{font-family:var(--mono);min-height:1.6em}.status.bad{color:var(--b)}.status.ok{color:var(--a)}
+img,svg.fig{max-width:100%;height:auto}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:var(--space);text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+/* Hero art sits below the text on narrow screens and to the right on wide ones. */
+.hero{flex-direction:column;align-items:stretch;justify-content:center}
+.hero canvas{position:static;order:2;width:100%;height:220px;opacity:.8}
+@media (min-width:900px){.hero{flex-direction:row;align-items:center;justify-content:flex-start}.hero canvas{position:absolute;inset:0 0 0 auto;width:50%;height:100%}.hero>div{max-width:48%}}
+.card>:first-child{margin-top:0}
+audio{width:100%;max-width:100%}

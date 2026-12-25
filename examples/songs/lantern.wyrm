@@ -1,0 +1,9 @@
+# lantern - original tune written for Earwyrm, CC0-1.0
+speed 10
+pattern A a D4 - - F#4 - - A4 - B4 - A4 - F#4 - - -
+pattern A b D3 - - - - - - - B3 - - - - - - -
+pattern A c . . A3 - . . D4 - . . D4 - . . F#4 -
+pattern B a G4 - - B4 - - D5 - C#5 - A4 - E4 - - -
+pattern B b G3 - - - - - - - A3 - - - - - - -
+pattern B c . . D4 - . . G4 - . . E4 - . . C#4 -
+order A B A B

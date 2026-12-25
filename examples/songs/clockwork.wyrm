@@ -1,0 +1,9 @@
+# clockwork - original tune written for Earwyrm, CC0-1.0
+speed 6
+pattern A a A4 C5 E5 C5 A4 C5 E5 C5 G4 B4 D5 B4 G4 B4 D5 B4
+pattern A b A3 . A3 . A3 . A3 . G3 . G3 . G3 . G3 .
+pattern A drums k h h h s h h h k h h h s h h h
+pattern B a F4 A4 C5 A4 F4 A4 C5 A4 E4 G#4 B4 G#4 E4 G#4 B4 E5
+pattern B b F3 . F3 . F3 . F3 . E3 . E3 . E3 . E3 .
+pattern B drums k h h h s h h h k h k h s h s s
+order A A A B A A A B

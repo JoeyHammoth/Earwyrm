@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self' blob:">
+<title>Playground · Earwyrm</title><meta name="description" content="Earwyrm compiles a chiptune into its own verified decoder and its own circuit.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><strong>EARWYRM</strong><a href="index.html">Home</a><a href="playground.html">Playground</a><a href="examples.html">Examples</a><a href="docs/README.html">Docs</a></header>
+<main id="main">
+<h1>Playground</h1>
+<p class="lead">Edit the song, compile it, listen, then try to fool the verifier.</p>
+<div class="grid">
+<section class="card"><label for="preset">Example </label><select id="preset"><option value="first_light">First Light</option><option value="clockwork">Clockwork</option><option value="lantern">Lantern</option></select>
+<p><label for="editor">Song source</label><textarea id="editor" spellcheck="false"></textarea></p>
+<div class="row"><button class="btn" id="compile">Compile</button><button class="btn ghost" id="play" disabled>Play</button></div></section>
+<section class="card"><h2>Size by encoding</h2><div id="meters" aria-live="polite"></div>
+<p class="status" id="status" role="status"></p>
+<div class="row"><button class="btn ghost" id="tamper" disabled>Flip one bit</button><button class="btn ghost" id="dl-vgm" disabled>Download VGM</button><button class="btn ghost" id="dl-v" disabled>Download Verilog</button></div></section>
+</div>
+<h2>Register timeline</h2>
+<canvas id="roll" role="img" aria-label="Notes of the three tone channels and the noise channel over time"></canvas>
+</main><footer>Code: Apache-2.0. Docs: CC BY 4.0. Example songs: CC0-1.0.</footer><script type="module" src="assets/playground.js"></script></body></html>

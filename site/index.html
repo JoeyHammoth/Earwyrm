@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; media-src 'self' blob:">
+<title>Earwyrm: every song gets its own chip</title><meta name="description" content="Earwyrm compiles a chiptune into its own verified decoder and its own circuit.">
+<link rel="stylesheet" href="assets/style.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><strong>EARWYRM</strong><a href="index.html">Home</a><a href="playground.html">Playground</a><a href="examples.html">Examples</a><a href="docs/README.html">Docs</a></header>
+<main id="main">
+<section class="hero"><canvas id="hero" aria-hidden="true"></canvas><div>
+<h1>Every song gets<br>its own chip.</h1>
+<p class="lead">Earwyrm takes a chiptune, finds a compact encoding, proves it plays back exactly, and writes a Verilog circuit that plays that one song.</p>
+<p class="row"><a class="btn" href="playground.html">Try it in your browser</a><a class="btn ghost" href="docs/README.html">Read the docs</a></p>
+</div></section>
+<h2>How it works</h2>
+<div class="grid">
+<div class="card"><h3>1. Trace</h3><p>The song becomes the exact state of the sound chip's registers, 60 times a second.</p></div>
+<div class="card"><h3>2. Search</h3><p>Many encodings are tried. Smaller is better.</p></div>
+<div class="card"><h3>3. Verify</h3><p>A candidate counts only if every register in every frame matches.</p></div>
+<div class="card"><h3>4. Build</h3><p>You get a VGM file, packed data, audio and Verilog with a testbench.</p></div>
+</div>
+<h2>Four ways in</h2>
+<div class="grid">
+<div class="card"><h3>CLI (working)</h3><pre>node packages/cli/bin/earwyrm.js compile song.wyrm</pre></div>
+<div class="card"><h3>Library (working)</h3><pre>const trace = parseSong(text);
+const { winner } = compile(trace);</pre></div>
+<div class="card"><h3>Web playground (working)</h3><p>Everything runs on your device. Nothing is uploaded.</p></div>
+<div class="card"><h3>MCP server (planned)</h3><p>Lets an AI agent compile and verify songs. See the roadmap.</p></div>
+</div>
+<h2>Honest status</h2>
+<p>This is an early prototype. Gzip applied to a simple delta stream is still smaller than Earwyrm's best encoding on the example songs. <a href="docs/project/benchmarks.html">See the measurements.</a></p>
+</main><footer>Code: Apache-2.0. Docs: CC BY 4.0. Example songs: CC0-1.0.</footer><script type="module" src="assets/hero.js"></script></body></html>
